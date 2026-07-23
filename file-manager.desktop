@@ -1,0 +1,5 @@
+[Desktop Entry]
+Name=Files
+Comment=Browse your documents
+Exec=file-manager
+Categories=System;FileTools;

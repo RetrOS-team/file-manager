@@ -1,0 +1,61 @@
+[package]
+id = "file-manager"
+name = "Files"
+version = "0.3.0"
+authors = ["RetrOS"]
+description = "Browse the user's home, and open documents in other packages."
+kind = "lua"
+entry = "src/main.lua"
+core = true
+
+[permissions]
+# The whole point of this package: reach the user's documents in user/data/shared/.
+shared_fs = true
+# Publishes the selected path so an already-running editor can pick it up.
+shared_mem_write = true
+# "Open in Host File Manager". This is the one package with a reason to hand a path back
+# to the machine RetrOS is running on: it is where the user already is when they want the
+# real desktop's tools on a folder. The core resolves the path through this package's own
+# sandbox before running the platform opener, so nothing leaves that this app could not
+# already list.
+host_open = true
+
+[window]
+# A toolbar, a path bar, a sidebar and three columns need real room; below roughly this
+# size the app starts dropping controls rather than shrinking them.
+default_width = 460
+default_height = 320
+resizable = true
+
+[settings]
+category = "System"
+title = "Files"
+
+[[settings.option]]
+key = "view"
+type = "enum"
+label = "Default view"
+choices = ["details", "icons"]
+default = "details"
+help = "How a window looks when it opens. The toolbar switch overrides it for the session."
+
+[[settings.option]]
+key = "hidden"
+type = "bool"
+label = "Show hidden files"
+default = "false"
+help = "Show names beginning with a dot. Ctrl+H toggles this for the session."
+
+[[settings.option]]
+key = "sort"
+type = "enum"
+label = "Sort by"
+choices = ["name", "size", "date"]
+default = "name"
+
+[[settings.option]]
+key = "order"
+type = "enum"
+label = "Sort order"
+choices = ["ascending", "descending"]
+default = "ascending"
